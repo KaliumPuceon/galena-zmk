@@ -1,0 +1,15 @@
+file_format: "1"
+id: galena
+name: Galena
+type: shield
+url: https://github.com/KaliumPuceon/galena-zmk
+requires: [seeeduino_xiao_ble]
+exposes: []
+features:
+  - keys
+  - underglow
+  - studio
+siblings:
+  - galena_left
+  - galena_right
+  - galena_dongle

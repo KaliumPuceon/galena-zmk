@@ -10,22 +10,19 @@
         wakeup-source;
 
 		row-gpios
+			= <&gpio0 2 GPIO_ACTIVE_HIGH>
+			, <&gpio0 3 GPIO_ACTIVE_HIGH>
+			, <&gpio0 4 GPIO_ACTIVE_HIGH>
+			, <&gpio0 5 GPIO_ACTIVE_HIGH>
+			, <&gpio0 9 GPIO_ACTIVE_HIGH>
+			;
+	/*	row-gpios
 			= <&gpio0 2 (GPIO_ACTIEV_HIGH | GPIO_PULL_DOWN)>
 			, <&gpio0 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
 			, <&gpio0 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
 			, <&gpio0 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
 			, <&gpio0 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-			;
-        col-gpios
-            = <&gpio1 1  GPIO_ACTIVE_HIGH>
-            , <&gpio1 3  GPIO_ACTIVE_HIGH>
-            , <&gpio1 5  GPIO_ACTIVE_HIGH>
-            , <&gpio1 7  GPIO_ACTIVE_HIGH>
-            , <&gpio1 11 GPIO_ACTIVE_HIGH>
-            , <&gpio1 12 GPIO_ACTIVE_HIGH>
-            , <&gpio1 13 GPIO_ACTIVE_HIGH>
-            //, <&gpio1 14 GPIO_ACTIVE_HIGH>
-            ;
+			;*/
     };
 };
 
@@ -45,9 +42,21 @@
 };
 
 / {
+    physical_layout0: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "Default";
+        kscan = <&kscan0>;
+        transform = <&default_transform>;
+
+	};
+};
+
+/ {
     chosen {
-        zmk,kscan = &kscan0;
+		zmk,kscan = &kscan0;
         zmk,physical-layout = &physical_layout0;
+		zmk,underglow = &led_strip;
+		//zmk,matrix-transform = &default_transform;
         // Other chosen items
     };
 };

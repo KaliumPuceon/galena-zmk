@@ -1,3 +1,19 @@
-&default_transform { // Offset of 3 because the left side has 3 columns
+#include "galena.dtsi" // The shared dtsi file is included in the overlay
+
+// Label of the kscan node in the dtsi
+&kscan0 {
+        col-gpios
+            = <&gpio1 1  GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 3  GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 5  GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 7  GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 11 GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 12 GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 13 GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 14 GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+};
+
+&default_transform { // Offset of 7 because the left side has 7 columns
     col-offset = <7>;
 };
