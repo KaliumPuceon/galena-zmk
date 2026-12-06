@@ -1,53 +1,32 @@
-# GALENA DONGLE CONFIG
+# GALENA DONGLE (split central, no keys of its own)
 if SHIELD_GALENA_DONGLE
 
 config ZMK_KEYBOARD_NAME
     default "Galena"
 
+config ZMK_SPLIT
+    default y
+
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
-config ZMK_SPLIT
-	default y
-
+# Left + right halves
 config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
-	default 2
+    default 2
 
+# Peripherals + default 5 host BT profiles
 config BT_MAX_CONN
-	default 6
+    default 7
 
 config BT_MAX_PAIRED
-	default 6
+    default 7
 
 endif
-# ENDDONGLE
 
-
-# GALENA LEFT SIDE CONFIG
-if SHIELD_GALENA_LEFT
-
-config ZMK_SPLIT
-    default y
-
-endif
-# ENDLEFT
-
-
-# GALENA RIGHT SIDE CONFIG
-if SHIELD_GALENA_RIGHT
-
-config ZMK_SPLIT
-    default y
-
-endif
-# ENDRIGHT
-
-
-# COMMON CONFIG SETTINGS
+# GALENA HALVES (peripherals; ZMK_SPLIT_ROLE_CENTRAL stays off)
 if SHIELD_GALENA_LEFT || SHIELD_GALENA_RIGHT
 
 config ZMK_SPLIT
     default y
 
 endif
-# ENDCOMMON

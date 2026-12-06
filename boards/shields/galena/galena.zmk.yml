@@ -3,7 +3,7 @@ id: galena
 name: Galena
 type: shield
 url: https://github.com/KaliumPuceon/galena-zmk
-requires: [seeeduino_xiao_ble]
+requires: pro_micro
 exposes: []
 features:
   - keys

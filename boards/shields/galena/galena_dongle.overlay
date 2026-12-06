@@ -1,15 +1,16 @@
-#include <dt-bindings/zmk/matrix_transform.h>
+#include "galena-layouts.dtsi" // same physical layout + matrix transform as the halves
 
 / {
     chosen {
         zmk,kscan = &mock_kscan;
+        zmk,physical-layout = &physical_layout0;
     };
 
+    // The dongle has no keys of its own.
     mock_kscan: mock_kscan_0 {
         compatible = "zmk,kscan-mock";
         columns = <0>;
         rows = <0>;
         events = <0>;
     };
-	// TODO: COPY THE ENTIRE DEFAULT TRANSFORM MATICES OF MY KEYBOARD INTO THIS PLACE
 };
