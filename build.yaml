@@ -14,5 +14,5 @@ include:
   - board: nice_nano//zmk
     shield: galena_right
   # Flash on every device first so they can pair with each other.
-  - board: nice_nano//zmk
+  - board: xiao_ble//zmk
     shield: settings_reset
