@@ -4,7 +4,9 @@
 include:
   # The dongle is the split central and talks to the host over USB.
   # ZMK Studio runs on the central, so enable it here.
-  - board: nice_nano//zmk
+  # The dongle is a Seeed XIAO nRF52840, not a nice!nano: the firmware must
+  # match the board or it will not boot (stays invisible on USB).
+  - board: xiao_ble//zmk
     shield: galena_dongle
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
@@ -15,4 +17,6 @@ include:
     shield: galena_right
   # Flash on every device first so they can pair with each other.
   - board: xiao_ble//zmk
+    shield: settings_reset
+  - board: nice_nano//zmk
     shield: settings_reset
